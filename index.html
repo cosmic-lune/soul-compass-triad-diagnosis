@@ -471,7 +471,7 @@
     <div class="eyebrow2">気になった方へ</div>
     <h3>LINEで、続きを聞いてみる</h3>
     <p>この診断はここまで。もし続きが気になったら、このままLINEのトーク画面に戻って<br>「数秘<span id="finalCtaNum">―</span>」と一言送ってください。<br>あなたに合わせて、"光"の続きをお伝えします。</p>
-    <a class="final-cta-btn" href="#" id="allCta">LINEでこの数字を送ってみる</a>
+    <a class="final-cta-btn" href="https://lin.ee/XRQf1HV" target="_blank" rel="noopener" id="allCta">LINEでこの数字を送ってみる</a>
     <p class="final-cta-note">この公式LINEは、「自分を知る・整える・深める・形にする・流れを知る」ナビです。ぜひメニューから色々のぞいてみてね。</p>
   </div>
 </section>
@@ -690,9 +690,9 @@ function fillChapter(cat, num){
 }
 
 document.getElementById('allCta').addEventListener('click', e=>{
-  e.preventDefault();
   const num = compassNumber.textContent;
   if(typeof sendPrompt === 'function'){
+    e.preventDefault();
     sendPrompt(`数秘${num}`);
   }
 });
