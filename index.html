@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数秘でひらく、３つの影と光｜Soul Compass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2B2420;
+    --ink-soft:#5C5148;
+    --base:#FAF6EF;
+    --base-deep:#F1EADA;
+    --line:#E2D8C2;
+
+    --money:#B8842B;
+    --money-deep:#8C6318;
+    --money-tint:#FBF3E0;
+
+    --rel:#4C7A5A;
+    --rel-deep:#355A40;
+    --rel-tint:#EEF5EF;
+
+    --love:#C15A78;
+    --love-deep:#9C3D58;
+    --love-tint:#FCEDF1;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 8% 8%, rgba(255,214,120,.55), transparent 42%),
+      radial-gradient(circle at 92% 12%, rgba(255,150,190,.5), transparent 45%),
+      radial-gradient(circle at 15% 92%, rgba(140,210,170,.45), transparent 45%),
+      radial-gradient(circle at 90% 88%, rgba(255,190,110,.4), transparent 45%),
+      linear-gradient(160deg, #FFF3DC 0%, #FDE7EE 32%, #F2E9F7 55%, #E4F1E7 78%, #FFF6E0 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    line-height:1.9;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    line-break:strict;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Shippori Mincho', serif;}
+
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+
+  .wrap{max-width:760px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- background texture ---------- */
+  /* background handled by body gradient */
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; z-index:1;
+    padding:88px 0 56px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; letter-spacing:.22em; color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .eyebrow::before, .eyebrow::after{content:""; width:22px; height:1px; background:var(--line);}
+
+  .hero-quote{
+    font-family:'Shippori Mincho', serif;
+    font-size:clamp(24px, 5.8vw, 34px);
+    line-height:1.6;
+    letter-spacing:.02em;
+    font-weight:800;
+  }
+  .hero-quote .accent{
+    background:linear-gradient(90deg, var(--money), var(--love) 80%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-kicker{
+    margin-top:22px;
+    font-size:13px; letter-spacing:.14em; color:var(--ink-soft);
+  }
+  .hero-scope{
+    margin-top:10px;
+    font-family:'Shippori Mincho', serif; font-weight:800;
+    font-size:clamp(20px, 4.6vw, 26px);
+    line-height:1.6;
+  }
+  .hero-sub{
+    margin-top:20px; color:var(--ink-soft); font-size:14px;
+    max-width:420px; margin-left:auto; margin-right:auto;
+  }
+
+  /* compass */
+  .compass-stage{
+    margin:56px auto 8px; width:232px; height:232px; position:relative;
+  }
+  .compass-svg{
+    position:absolute; inset:0; width:100%; height:100%;
+    animation:compassSpin 140s linear infinite;
+  }
+  @keyframes compassSpin{ to{ transform:rotate(360deg); } }
+  .compass-svg .tick-ring{
+    stroke:var(--line); stroke-width:1;
+  }
+  .compass-svg .arc{
+    fill:none; stroke-width:3; stroke-linecap:round;
+    stroke-dasharray:172 419;
+    stroke-dashoffset:172;
+    opacity:0;
+    transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.2,1), opacity .6s ease;
+  }
+  .compass-stage.revealed .arc{ stroke-dashoffset:0; opacity:1; }
+  .arc-money{ stroke:var(--money); transition-delay:.05s; }
+  .arc-rel{ stroke:var(--rel); transition-delay:.2s; }
+  .arc-love{ stroke:var(--love); transition-delay:.35s; }
+
+  .compass-core{
+    position:absolute; inset:64px; border-radius:50%;
+    background:var(--base);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    box-shadow:0 14px 34px -16px rgba(43,36,32,.3);
+    transition:box-shadow .5s ease;
+  }
+  .compass-stage.revealed .compass-core{
+    box-shadow:0 0 0 6px rgba(184,132,43,.06), 0 0 0 12px rgba(76,122,90,.05), 0 14px 34px -16px rgba(43,36,32,.3);
+  }
+  .compass-number{
+    font-family:'Shippori Mincho', serif; font-weight:800;
+    font-size:42px; color:var(--ink);
+    opacity:.25;
+    transform:scale(.85);
+    transition:opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .compass-stage.revealed .compass-number{ opacity:1; transform:scale(1); }
+  .compass-label{
+    margin-top:6px; font-size:10.5px; letter-spacing:.12em; color:var(--ink-soft);
+  }
+
+  /* ---------- FORM ---------- */
+  .form-card{
+    position:relative; z-index:1;
+    max-width:420px; margin:12px auto 0;
+    background:#fff; border:1px solid var(--line); border-radius:18px;
+    padding:28px 26px 24px;
+    box-shadow:0 20px 50px -30px rgba(43,36,32,.35);
+  }
+  .form-label{
+    font-size:12.5px; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:10px; display:block;
+  }
+  .date-row{display:flex; gap:10px;}
+  .date-row select, .date-row input{
+    flex:1; min-width:0;
+    padding:12px 10px;
+    border:1px solid var(--line); border-radius:10px;
+    font-family:inherit; font-size:15px; color:var(--ink);
+    background:var(--base);
+    appearance:none;
+  }
+  .date-row select:focus, .date-row input:focus{outline:2px solid var(--rel); outline-offset:1px;}
+
+  .calc-btn{
+    width:100%; margin-top:18px;
+    padding:15px; border-radius:10px;
+    background:var(--ink); color:var(--base);
+    font-size:15px; letter-spacing:.05em; font-weight:700;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .calc-btn:hover{opacity:.88;}
+  .calc-btn:active{transform:scale(.98);}
+  .calc-btn:disabled{opacity:.4; cursor:not-allowed;}
+
+  .error-msg{
+    color:var(--love-deep); font-size:13px; margin-top:10px; display:none;
+  }
+
+  .result-line{
+    text-align:center; margin-top:18px; font-size:14px; color:var(--ink-soft);
+    min-height:20px;
+  }
+  .result-line b{color:var(--ink); font-weight:700;}
+
+  /* ---------- SECTION SHELL ---------- */
+  #results{
+    position:relative; z-index:1;
+    max-width:760px; margin:0 auto;
+    padding:70px 24px 30px;
+    opacity:0; transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+    pointer-events:none;
+  }
+  #results.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+
+  .intro-line{
+    text-align:center; font-size:14px; color:var(--ink-soft);
+    margin-bottom:44px;
+  }
+
+  /* ---------- PROFILE CARD ---------- */
+  .profile-card{
+    position:relative;
+    border-radius:24px;
+    padding:38px 32px 34px;
+    margin-bottom:44px;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(184,132,43,.10), transparent 55%),
+      radial-gradient(circle at 100% 30%, rgba(76,122,90,.10), transparent 55%),
+      radial-gradient(circle at 60% 100%, rgba(193,90,120,.10), transparent 55%),
+      #fff;
+    border:1px solid var(--line);
+    text-align:center;
+  }
+  .profile-eyebrow{
+    font-size:11.5px; letter-spacing:.2em; color:var(--ink-soft); margin-bottom:10px;
+  }
+  .profile-title{
+    font-family:'Shippori Mincho', serif; font-weight:800;
+    font-size:24px; margin-bottom:20px;
+  }
+  .profile-traits{
+    display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:22px;
+  }
+  .profile-trait{
+    font-size:12.5px; padding:7px 15px; border-radius:100px;
+    background:var(--base-deep); color:var(--ink); font-weight:700;
+    letter-spacing:.02em;
+  }
+  .profile-desc{
+    font-size:15px; color:var(--ink); max-width:560px; margin:0 auto;
+    text-align:left;
+  }
+  .profile-divider{
+    width:36px; height:1px; background:var(--line); margin:26px auto 0;
+  }
+  .profile-hint{
+    margin-top:16px; font-size:12.5px; color:var(--ink-soft);
+  }
+
+  .chapter{
+    border:1px solid var(--line);
+    border-radius:22px;
+    overflow:hidden;
+    margin-bottom:36px;
+    background:#fff;
+  }
+  .chapter-head{
+    display:flex; align-items:center; gap:18px;
+    padding:26px 28px;
+  }
+  .chapter[data-theme="money"] .chapter-head{background:var(--money-tint);}
+  .chapter[data-theme="rel"] .chapter-head{background:var(--rel-tint);}
+  .chapter[data-theme="love"] .chapter-head{background:var(--love-tint);}
+
+  .chapter-icon{
+    width:52px; height:52px; flex:none; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:22px; color:#fff;
+  }
+  .chapter[data-theme="money"] .chapter-icon{background:var(--money);}
+  .chapter[data-theme="rel"] .chapter-icon{background:var(--rel);}
+  .chapter[data-theme="love"] .chapter-icon{background:var(--love);}
+
+  .chapter-eyebrow{font-size:11.5px; letter-spacing:.18em; color:var(--ink-soft);}
+  .chapter-title{font-family:'Shippori Mincho', serif; font-weight:800; font-size:21px; margin-top:4px;}
+
+  .chapter-body{padding:26px 28px 30px;}
+
+  .trait-row{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;}
+  .trait-chip{
+    font-size:12.5px; padding:6px 13px; border-radius:100px;
+    border:1px solid var(--line); color:var(--ink-soft);
+  }
+  .chapter[data-theme="money"] .trait-chip{border-color:#E7D3A0; color:var(--money-deep);}
+  .chapter[data-theme="rel"] .trait-chip{border-color:#C9DECE; color:var(--rel-deep);}
+  .chapter[data-theme="love"] .trait-chip{border-color:#EFCBD7; color:var(--love-deep);}
+
+  .chapter-desc{font-size:15px; color:var(--ink); margin-bottom:20px;}
+  .chapter-desc .ng{font-weight:700;}
+  .chapter[data-theme="money"] .ng{color:var(--money-deep);}
+  .chapter[data-theme="rel"] .ng{color:var(--rel-deep);}
+  .chapter[data-theme="love"] .ng{color:var(--love-deep);}
+
+  .pitfall{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:16px 18px; border-radius:14px;
+    background:var(--base-deep); font-size:13.5px; color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .pitfall .mark{flex:none; font-size:15px;}
+  .pitfall span:last-child{flex:1; min-width:0;}
+
+  .cta{
+    display:inline-flex; align-items:center; gap:6px;
+    text-align:left; width:auto;
+    padding:4px 0; border-radius:0; font-size:13.5px; font-weight:700; letter-spacing:.02em;
+    background:none !important; color:var(--ink-soft) !important;
+    border-bottom:1px solid var(--line);
+  }
+  .chapter[data-theme="money"] .cta{color:var(--money-deep) !important; border-color:#E7D3A0;}
+  .chapter[data-theme="rel"] .cta{color:var(--rel-deep) !important; border-color:#C9DECE;}
+  .chapter[data-theme="love"] .cta{color:var(--love-deep) !important; border-color:#EFCBD7;}
+  .cta:hover{opacity:.75;}
+  .cta small{display:none;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final-cta{
+    position:relative;
+    border-radius:24px;
+    padding:44px 32px;
+    text-align:center;
+    background:radial-gradient(circle at 28% 18%, #FFFCF2 0%, #FFEFC2 28%, #FBD988 55%, #F0B94F 82%, #E6A63A 100%);
+    box-shadow:0 25px 60px -24px rgba(230,166,58,.55);
+    color:var(--ink);
+    margin-top:24px;
+  }
+  .final-cta .eyebrow2{
+    font-size:11.5px; letter-spacing:.2em; opacity:.7; margin-bottom:14px;
+  }
+  .final-cta h3{
+    font-family:'Shippori Mincho', serif; font-weight:800; font-size:22px; margin-bottom:14px;
+  }
+  .final-cta p{
+    font-size:13.5px; opacity:.92; max-width:400px; margin:0 auto 26px;
+  }
+  .final-cta-btn{
+    display:inline-block; padding:16px 36px; border-radius:100px;
+    background:var(--ink); color:#FFF6E0; font-weight:700; font-size:14.5px;
+    letter-spacing:.03em;
+  }
+  .final-cta-btn:hover{opacity:.9;}
+  .final-cta-note{
+    margin-top:18px; font-size:12px; opacity:.6;
+  }
+  .final-cta-links{
+    display:flex; gap:18px; justify-content:center; flex-wrap:wrap;
+    margin-top:20px;
+  }
+  .final-cta-links a{
+    font-size:12.5px; color:var(--ink); opacity:.65;
+    border-bottom:1px solid rgba(43,36,32,.35);
+    padding-bottom:2px;
+  }
+  .final-cta-links a:hover{opacity:1;}
+
+  .page-footer{
+    text-align:center; padding:26px 24px 48px;
+    font-size:11px; letter-spacing:.08em; color:var(--ink-soft); opacity:.6;
+    position:relative; z-index:1;
+  }
+
+  /* ---------- footer ---------- */
+  .closing{
+    text-align:center; padding:20px 24px 8px; position:relative; z-index:1;
+  }
+  .closing p{color:var(--ink-soft); font-size:14px; max-width:420px; margin:0 auto;}
+  .closing .serif{font-size:19px; display:block; margin-bottom:14px;}
+
+  @media (max-width:480px){
+    .chapter-head{padding:22px 20px;}
+    .chapter-body{padding:22px 20px 26px;}
+    .hero{padding:64px 0 40px;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">sizca公式LINE限定　SOUL COMPASS · 数秘診断</div>
+    <h1 class="hero-quote">見逃したら最後、<br><span class="accent">"運"</span>がごっそり抜けていく！？</h1>
+    <p class="hero-kicker">数秘でわかる</p>
+    <p class="hero-scope">気づいたらハマってる<br>お金・人間関係・恋の危険サイン</p>
+    <p class="hero-sub">
+      生年月日を入れるだけで、数秘（運命数）に静かに刻まれた"やりがちなクセ"がひらきます。
+    </p>
+
+    <div class="compass-stage" id="compassStage">
+      <svg class="compass-svg" viewBox="0 0 240 240">
+        <circle class="tick-ring" cx="120" cy="120" r="108" fill="none" stroke-dasharray="1 6.6"></circle>
+        <circle class="arc arc-money" cx="120" cy="120" r="94" transform="rotate(-90 120 120)"></circle>
+        <circle class="arc arc-rel"   cx="120" cy="120" r="94" transform="rotate(30 120 120)"></circle>
+        <circle class="arc arc-love"  cx="120" cy="120" r="94" transform="rotate(150 120 120)"></circle>
+      </svg>
+      <div class="compass-core">
+        <div class="compass-number" id="compassNumber">?</div>
+        <div class="compass-label" id="compassLabel">生年月日を入力</div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <span class="form-label">あなたの生年月日</span>
+      <div class="date-row">
+        <select id="year" aria-label="生まれ年"></select>
+        <select id="month" aria-label="生まれ月"></select>
+        <select id="day" aria-label="生まれ日"></select>
+      </div>
+      <button class="calc-btn" id="calcBtn">運命数をひらく</button>
+      <div class="error-msg" id="errorMsg">生年月日を選択してください。</div>
+      <div class="result-line" id="resultLine"></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="profile-card">
+    <div class="profile-eyebrow">YOUR DESTINY NUMBER</div>
+    <div class="profile-title" id="profileTitle">数秘 ―</div>
+    <div class="profile-traits" id="profileTraits"></div>
+    <p class="profile-desc" id="profileDesc"></p>
+    <div class="profile-divider"></div>
+  </div>
+
+  <p class="intro-line">ここから先は、あなたが気づかぬうちに現れやすい＝「影」。<br>影を知っているからこそ、本来の光を強く放つことができます。<br>お金・人間関係・恋愛でそれぞれ出やすい"影"を見ていきましょう。</p>
+
+  <!-- MONEY -->
+  <article class="chapter" data-theme="money">
+    <div class="chapter-head">
+      <div class="chapter-icon">💰</div>
+      <div>
+        <div class="chapter-eyebrow">CHAPTER 1 ／ お金が逃げていくNG行動</div>
+        <div class="chapter-title" id="moneyTitle">—</div>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p class="chapter-desc" id="moneyDesc"></p>
+      <div class="pitfall"><span class="mark">⚠️</span><span id="moneyPitfall"></span></div>
+    </div>
+  </article>
+
+  <!-- RELATIONSHIP -->
+  <article class="chapter" data-theme="rel">
+    <div class="chapter-head">
+      <div class="chapter-icon">🌿</div>
+      <div>
+        <div class="chapter-eyebrow">CHAPTER 2 ／ 人間関係がこじれるやりがちなクセ</div>
+        <div class="chapter-title" id="relTitle">—</div>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p class="chapter-desc" id="relDesc"></p>
+      <div class="pitfall"><span class="mark">⚠️</span><span id="relPitfall"></span></div>
+    </div>
+  </article>
+
+  <!-- LOVE -->
+  <article class="chapter" data-theme="love">
+    <div class="chapter-head">
+      <div class="chapter-icon">💗</div>
+      <div>
+        <div class="chapter-eyebrow">CHAPTER 3 ／ 恋を遠ざける危険サイン</div>
+        <div class="chapter-title" id="loveTitle">—</div>
+      </div>
+    </div>
+    <div class="chapter-body">
+      <p class="chapter-desc" id="loveDesc"></p>
+      <div class="pitfall"><span class="mark">⚠️</span><span id="lovePitfall"></span></div>
+    </div>
+  </article>
+
+  <div class="closing">
+    <span class="serif">数秘<span id="closingNum1">―</span>のあなたへ。</span>
+    <p>さっき読んだ"クセ"、<br>「あ、私だ」って思った瞬間、<br>なかったですか？<br><br>数秘は、あなたの内側を<br>ちゃんと言い当ててる。<br><br>——でも、今日ひらいたのは、<br>あなたの中の"影"。<br><br>お金でつまずくパターン、<br>人間関係でこじれる理由、<br>恋が続かない原因。<br><br>その逆——<br>お金の流れに乗れる感覚、<br>自然と縁がつながる関係、<br>途切れない恋。<br><br>それが、光の部分。<br><br>その続きは、<br>LINEのトークで。</p>
+  </div>
+
+  <div class="final-cta">
+    <div class="eyebrow2">気になった方へ</div>
+    <h3>LINEで、続きを聞いてみる</h3>
+    <p>この診断はここまで。もし続きが気になったら、このままLINEのトーク画面に戻って<br>「数秘<span id="finalCtaNum">―</span>」と一言送ってください。<br>あなたに合わせて、"光"の続きをお伝えします。</p>
+    <a class="final-cta-btn" href="#" id="allCta">LINEでこの数字を送ってみる</a>
+    <p class="final-cta-note">この公式LINEは、「自分を知る・整える・深める・形にする・流れを知る」ナビです。ぜひメニューから色々のぞいてみてね。</p>
+  </div>
+</section>
+
+<div class="page-footer">© 2026 cosmic ∞ lune</div>
+
+<script>
+/* ---------------- data ---------------- */
+const PROFILE = {
+  1:{keywords:["行動力","瞬発力","決断力"],
+    desc:`誰よりも早くチャンスをつかみ、迷わず動けるリーダータイプ。頭で考えるより先に体が動く、生まれながらの先駆者です。周囲が迷っている間に一歩踏み出せる決断力は、あなたにしかない武器。自分の考えをはっきり言葉にできる強さがあり、恋でも仕事でも自然と主導権を握ります。「まず動く」があなたの原動力であり、その勢いが人を惹きつける魅力にもなっています。ただしこの"早さ"は、扱い方ひとつでお金・人間関係・恋愛それぞれに違う形で表れます。`},
+  2:{keywords:["優しさ","調和","協調性"],
+    desc:`周囲との調和を何よりも大切にする、思いやりの達人。場の空気を読み、相手が今何を必要としているかを自然に察知できる繊細な感受性を持っています。人と人の間に立って橋渡しをする役割が自然とまわってくるタイプでもあります。ただ、その優しさは"自分を後回しにする"クセと表裏一体。相手を優先しすぎるあまり、気づけば自分の気持ちが置き去りになっていることも。この繊細なバランス感覚が、お金・人間関係・恋愛のそれぞれの場面で少しずつ違う形の"がんばりすぎ"として現れます。`},
+  3:{keywords:["好奇心","明るさ","創造性"],
+    desc:`好奇心旺盛で場を明るくする、天性のムードメーカー。アイデアが次々と湧いてきて、「今」を全力で楽しむ発想力と行動力があります。あなたが場にいるだけで空気が軽くなる、そんな存在感を持っている人。表現力も豊かで、思ったことをすぐ言葉や行動にできる瞬発力も魅力のひとつです。一方で、その軽やかさやテンションの高さが、時と場合によっては"軽い人"という誤解を招くことも。お金・人間関係・恋愛、それぞれの場面でこの"楽しさ優先"の性質が少しずつ違う形で表れます。`},
+  4:{keywords:["堅実さ","安定志向","計画性"],
+    desc:`コツコツと積み上げることを厭わない、生まれながらの堅実派。一つひとつの物事に丁寧に向き合い、責任感を持ってやり遂げる誠実さが、周囲からの厚い信頼につながっています。安定と安心を土台にすることで、初めて力を発揮できるタイプです。ただし、その真面目さゆえに「石橋を叩きすぎて渡れない」状態に陥りやすい面も。安全を優先するあまり、チャンスや自然な流れを止めてしまうことがあります。お金・人間関係・恋愛のそれぞれで、この"守りの姿勢"が少しずつ違う形で表れます。`},
+  5:{keywords:["自由","冒険","変化"],
+    desc:`変化を恐れず、自由を心から愛する「今を生きる」達人。新しい環境や刺激にワクワクを感じ、柔軟な行動力でどんどん新しい世界に飛び込んでいけるタイプです。同じ場所にとどまるより、常に動き続けることで本来のエネルギーを発揮します。好奇心と行動力が組み合わさることで、誰も思いつかないような自由な発想を形にできるのも強み。ただしその自由さが強く出すぎると、周囲からは「落ち着きがない」「勝手」と映ってしまうことも。お金・人間関係・恋愛それぞれで、この"自由への渇望"が少しずつ違う形で表れます。`},
+  6:{keywords:["愛情深さ","思いやり","献身性"],
+    desc:`愛情深く、周囲を大切にする「誰かのために」が自然にできる人。家族や仲間、大切な人のために手間を惜しまず動ける、あたたかい献身性を持っています。困っている人を見ると放っておけず、気づけば自分から手を差し伸べている——そんな優しさが周囲からの信頼と愛着を集めます。一方で、その愛情深さが行きすぎると、相手のために尽くしすぎて自分を犠牲にしてしまう傾向も。お金・人間関係・恋愛、それぞれの場面でこの"尽くす愛"が少しずつ違う形で表れます。`},
+  7:{keywords:["探究心","知的好奇心","分析力"],
+    desc:`深い思考力と精神世界への関心が強い、内省的な知性派。物事の表面だけでなく、その奥にある本質を見抜こうとする探究心を持っています。一人の時間を大切にし、静かに考えを深めることでエネルギーを充電するタイプ。知識や精神性への探求が深いぶん、周囲とは違う視点で物事を捉えられるのも強みです。ただ、その静けさや独立心が、時に「冷たい」「近寄りがたい」という誤解を生んでしまうことも。お金・人間関係・恋愛それぞれで、この"内にこもる性質"が少しずつ違う形で表れます。`},
+  8:{keywords:["パワフル","存在感","成功志向"],
+    desc:`パワフルで存在感があり、人を自然と引っ張っていくカリスマ性の持ち主。目標に向かって力強く進む推進力があり、成功者としての姿を強く意識しながら物事に取り組みます。周囲を巻き込みながら大きな成果を生み出せる、リーダーの資質を備えたタイプです。ただし、その強さや自信が行きすぎると、周囲には「支配的」「押しが強い」と映ってしまうことも。お金・人間関係・恋愛それぞれの場面で、この"力強さ"が少しずつ違う形で表れます。`},
+  9:{keywords:["共感力","博愛精神","奉仕の心"],
+    desc:`共感力が高く、困っている人を放っておけない、深い人間愛の持ち主。誰に対しても分け隔てなく優しく接することができ、その懐の深さで多くの人に安心感を与えます。世界規模の視野を持ち、人のために自分の力を使いたいという奉仕の心が根底にあるタイプです。一方で、その博愛精神ゆえに、相手との境界線が曖昧になりやすい面も。お金・人間関係・恋愛それぞれで、この"与える性質"が少しずつ違う形で表れます。`},
+  11:{keywords:["直感力","感性","インスピレーション"],
+    desc:`鋭い感性とインスピレーションを持ち、物事の本質を直感的に見抜く力を持つタイプ。言葉で説明できないような繊細な気配やエネルギーを敏感に察知できる、感受性の豊かさが最大の武器です。ひらめきを行動に移す力もあり、周囲が気づかないような視点を提示できます。ただし、感受性が豊かな分、感情の波も大きく出やすく、その揺れが周囲を戸惑わせてしまうことも。お金・人間関係・恋愛それぞれで、この"直感の鋭さ"が少しずつ違う形で表れます。`},
+  22:{keywords:["壮大な理想","ビジョン","大規模な挑戦"],
+    desc:`壮大な理想を描き、組織や仲間をまとめながらスケールの大きな挑戦ができる、カリスマ性の持ち主。個人の枠を超えて、社会や周囲全体に影響を与えるような大きなビジョンを描く力があります。理想を現実に落とし込む実行力も併せ持つ、稀有なタイプです。ただし理想が高すぎるあまり、周囲との温度差やギャップが生まれ、それが摩擦につながってしまうことも。お金・人間関係・恋愛それぞれで、この"壮大さ"が少しずつ違う形で表れます。`},
+  33:{keywords:["無償の愛","自己犠牲","癒し"],
+    desc:`他者を救いたいという無償の愛を持ち、人の苦しみを癒したい、与えることに喜びを感じるタイプ。見返りを求めず、目の前の人のために全力を尽くせる、深い愛情の持ち主です。その存在自体が周囲にとっての癒しになっていることも少なくありません。ただし、与える愛が深い分、自分自身を後回しにしすぎて疲弊してしまう傾向も。お金・人間関係・恋愛それぞれで、この"与えすぎる愛"が少しずつ違う形で表れます。`}
+};
+
+const DATA = {
+  money: {
+    1:{title:"思いつきで突っ走る投資や買い物", traits:["行動力","瞬発力","決断力"],
+      desc:"行動力と瞬発力が強みのあなた。チャンスを感じると誰よりも早く動けます。しかしその勢いが裏目に出ると、<span class='ng'>計画不足のまま大きなお金を動かしてしまう</span>ことに。",
+      pitfall:"チャンスを感じると誰よりも早く動ける先駆者だからこそ、決断が早すぎてリスクを見落とすのが典型的な落とし穴です。"},
+    2:{title:"人に気を遣いすぎて財布が軽くなる", traits:["優しさ","調和","協調性"],
+      desc:"優しさと調和を大事にするあなたは、頼まれると断りにくいタイプ。気づけば<span class='ng'>奢りや貸しが積み重なり</span>、心は満たされても口座は寂しくなることも。",
+      pitfall:"周囲との調和を何よりも大切にする思いやりの達人だからこそ、「断れない」が続くと、お金だけでなく心の余裕まで失われてしまいます。"},
+    3:{title:"楽しさ優先の浪費癖", traits:["好奇心","明るさ","創造性"],
+      desc:"好奇心旺盛で明るいあなたは、欲しいと思ったらすぐに動く勢いがあります。ただし<span class='ng'>「楽しいから！」と気分でお金を使いすぎる</span>と、残高はどんどん目減り。",
+      pitfall:"好奇心旺盛で明るく楽しいことが大好きな「今」を楽しむタイプだからこそ、小さな浪費の積み重ねが将来の安心を削ってしまう危険があります。"},
+    4:{title:"守りすぎてチャンスを逃す", traits:["堅実さ","安定志向","計画性"],
+      desc:"コツコツ積み上げるのが得意なあなた。安定を第一に考える堅実派です。しかし、<span class='ng'>貯金や安全策ばかりに意識が行きすぎる</span>と「お金が回らない」状態に。",
+      pitfall:"コツコツと積み上げるのが得意で、安定を第一に考える堅実な行動派だからこそ、「安全すぎる選択」が習慣になると、結果的に成長や収入アップのチャンスを逃してしまいます。"},
+    5:{title:"ノリと勢いの散財", traits:["自由","冒険","変化"],
+      desc:"自由を愛し、変化を楽しむあなたは「今を生きる」達人。その一方で、<span class='ng'>気分に任せて旅行や遊びにお金を使いすぎる</span>ことも。",
+      pitfall:"変化を楽しみ、自由を愛する「今を生きる」達人だからこそ、刺激を追いすぎると未来の備えが足りなくなり、後悔に変わりやすいのです。"},
+    6:{title:"人のために使いすぎる", traits:["愛情深さ","思いやり","献身性"],
+      desc:"愛情深く、周囲を大切にするあなたは「誰かのために」が自然にできる人。ただしその優しさが行きすぎると、<span class='ng'>家族や仲間への出費で自分を犠牲にしてしまう</span>。",
+      pitfall:"周囲を大切にする「誰かのために」が自然にできる人がゆえに、自分を犠牲にした結果、自分の夢や願いに投資できず、満たされない感覚を抱くことになります。"},
+    7:{title:"お金の管理を放置する", traits:["探究心","知的好奇心","分析力"],
+      desc:"考える力と探究心を持つあなたは、精神世界や知識には集中できます。ただし現実的な<span class='ng'>「お金の管理」には無頓着になりやすい</span>傾向が。",
+      pitfall:"深い思考力と精神世界への関心が強い内省的な知性派だからこそ、細かい支出や請求を放っておくと、後からまとめて青ざめることになりがちです。"},
+    8:{title:"見栄やプライドの出費", traits:["パワフル","存在感","成功志向"],
+      desc:"パワフルで存在感のあるあなたは、成功者としての姿を意識します。そのため<span class='ng'>ブランドや豪華なものに惹かれ、無理をしてでも手に入れたくなる</span>ことも。",
+      pitfall:"成功者としての姿を意識し、目標達成に向けて力強く進むあなただからこそ、本来の自分以上に見栄を張ると、せっかくの稼ぎを失いやすいのです。"},
+    9:{title:"感情で寄付や援助をしすぎる", traits:["共感力","博愛精神","奉仕の心"],
+      desc:"共感力が高く、困っている人を放っておけないあなた。「なんとかしてあげたい」と思うあまり、<span class='ng'>援助や寄付で財布が軽くなる</span>ことも。",
+      pitfall:"困っている人を放っておけない、深い人間愛を持つタイプだからこそ、他人のためのお金が自分の未来を圧迫する危険が潜んでいます。"},
+    11:{title:"直感だけでお金を動かす", traits:["直感力","感性","インスピレーション"],
+      desc:"鋭い感性とインスピレーションを持つあなた。物事の本質を直感的に見抜く力があります。ただし<span class='ng'>「なんとなく良さそう」で投資や買い物を決める</span>と失敗につながりやすい傾向も。",
+      pitfall:"鋭い感性と直観力を持ち、インスピレーションが豊かで先を見通す力があるあなただからこそ、直感を大切にしすぎて現実的な確認を怠ると、大きな損失を招くことがあります。"},
+    22:{title:"大きな夢に突っ込みすぎる", traits:["壮大な理想","ビジョン","大規模な挑戦"],
+      desc:"壮大な理想を描き、スケールの大きな挑戦ができるあなた。しかし夢に没頭するあまり、<span class='ng'>現実的な収支を忘れて暴走する</span>危険があります。",
+      pitfall:"スケールの大きな挑戦ができるカリスマ性を持つ人だからこそ、夢のための投資が生活そのものを圧迫してしまうことがあります。"},
+    33:{title:"自己犠牲的にお金をばらまく", traits:["無償の愛","自己犠牲","癒し"],
+      desc:"無償の愛を注げるあなたは、人を救うために全力を尽くせます。しかし<span class='ng'>困っている人に尽くしすぎて</span>、自分の生活が苦しくなるパターンも。",
+      pitfall:"他者を救いたい、人の苦しみを癒したい、与えることに喜びを感じるあなただからこそ、「助けすぎ」が続けば、あなた自身の未来資産が削られてしまいます。"}
+  },
+  rel: {
+    1:{title:"主張が強すぎて衝突する",
+      desc:"リーダーシップのあるあなたは、自分の考えをはっきり伝えるのが得意です。でも、その強さが<span class='ng'>「押しつけ」</span>に見えると、周囲と衝突しやすくなります。相手の意見を聞く余裕がないと、人間関係がギクシャクする原因に。",
+      pitfall:"「押しつけ」に見える瞬間ほど、相手はあなたから離れたくなります。"},
+    2:{title:"相手に合わせすぎて疲れる",
+      desc:"協調性に優れ、人の気持ちを察するあなた。ただ・・・<span class='ng'>「相手を優先しすぎる」</span>あまり、自分を抑え込みすぎることも。気づけばストレスが溜まり、爆発して関係がこじれることがあります。",
+      pitfall:"抑え込んだ気持ちは消えず、いつか爆発という形で関係を壊します。"},
+    3:{title:"冗談や軽さで相手を傷つける",
+      desc:"明るく場を盛り上げるあなたは、ムードメーカー的存在です。ただ・・・軽い一言や冗談が、相手には<span class='ng'>「無神経」</span>と映ることもあります。悪気はなくても、誤解から人間関係がこじれてしまいます。",
+      pitfall:"「悪気はなかった」は、傷ついた相手には届きません。"},
+    4:{title:"堅苦しさで距離を作る",
+      desc:"誠実で責任感のあるあなたは、安心感を与える存在です。しかし・・・真面目さが行きすぎると<span class='ng'>「融通がきかない」</span>と思われがち。柔らかさを欠くと、気づかぬうちに壁を作ってしまいます。",
+      pitfall:"真面目さは信頼の土台ですが、柔らかさを失うと壁に変わります。"},
+    5:{title:"自由すぎて信用を失う",
+      desc:"柔軟で行動力のあるあなたは、変化を恐れません。でも、<span class='ng'>「自由奔放すぎる」</span>と、周囲からは「勝手な人」と映ることも。約束やルールを軽視すると、信頼関係が崩れやすいのです。",
+      pitfall:"自由は魅力ですが、約束を軽く扱うと信頼はすぐに崩れます。"},
+    6:{title:"お節介が過ぎる",
+      desc:"面倒見がよく、愛情深いあなた。とはいえ、相手を思う気持ちが強すぎると<span class='ng'>「干渉しすぎ」</span>と受け取られることも。善意のつもりが、相手にとっては重荷になるケースがあります。",
+      pitfall:"善意も、相手の許容量を超えると「重さ」に変わります。"},
+    7:{title:"心を閉ざしてしまう",
+      desc:"冷静で一人の時間を大切にするあなた。なのに、その姿勢が<span class='ng'>「冷たい」「近寄りがたい」</span>と誤解されることも。本当は思いやりがあるのに、距離を感じさせやすいのです。",
+      pitfall:"本音を見せない優しさは、相手には「冷たさ」としか映りません。"},
+    8:{title:"支配的な態度をとってしまう",
+      desc:"エネルギッシュで影響力のあるあなたは、人を引っ張る力を持ちます。しかし<span class='ng'>「自分のやり方」を押し通す</span>と、周囲から反発を招くことに。対等さを失うと、人間関係が崩れやすい傾向があります。",
+      pitfall:"引っ張る力は武器ですが、対等さを失うと孤立に変わります。"},
+    9:{title:"距離感が曖昧になる",
+      desc:"博愛精神を持ち、誰にでも親切にできるあなた。ただし、親しさの境界線が曖昧になり、相手を戸惑わせることも。<span class='ng'>「誰にでも優しい」</span>が誤解を生み、人間関係が複雑化します。",
+      pitfall:"誰にでも平等な優しさは、時に「特別」を求める相手を混乱させます。"},
+    11:{title:"感情が揺れて周囲を困らせる",
+      desc:"直感が鋭く、人の心を敏感に感じ取るあなた。でも・・・<span class='ng'>感情の浮き沈みが大きい</span>と、相手がどう接していいか分からなくなることも。「気分屋」と思われて、信頼を損ないやすいのです。",
+      pitfall:"揺れる感情の波は、周囲にとって「予測できない不安」に映ります。"},
+    22:{title:"理想を押しつける",
+      desc:"大きなビジョンを描けるあなたは、組織や仲間をまとめる力があります。とはいえ、<span class='ng'>理想が高すぎる</span>と、周囲がついていけなくなることも。現実とのギャップを押しつけると、関係がギクシャクしやすいのです。",
+      pitfall:"理想は推進力ですが、共有されない理想はただの重荷になります。"},
+    33:{title:"尽くしすぎて疲弊する",
+      desc:"無償の愛を注げるあなたは、人のために全力を尽くせます。けれど、<span class='ng'>「助けすぎ」</span>が続くと・・・自分が疲れ果ててしまいます。結果的に関係が不安定になり、長く続かなくなるのです。",
+      pitfall:"与え続けるだけの関係は、あなた自身が消耗して終わりを迎えます。"}
+  },
+  love: {
+    1:{title:"自分主導で突っ走りすぎる",
+      desc:"リーダー気質で積極的なあなた。恋でも自然と主導権を握ります。でも<span class='ng'>「私についてきて！」</span>の姿勢が強すぎると、相手が息苦しさを感じることも。強さをそのまま押し出すと、恋が続かない原因になりやすいのです。",
+      pitfall:"強さは魅力ですが、相手のペースを奪うと恋は長続きしません。"},
+    2:{title:"相手に依存しすぎる",
+      desc:"優しく寄り添えるあなたは、相手の気持ちを大切にできます。ただ、その優しさが行きすぎると<span class='ng'>「あなたなしでは生きられない」</span>と依存体質に。相手に重さを感じさせ、距離を取られてしまう危険に注意！",
+      pitfall:"寄り添う優しさも、依存に変わると相手は逃げ場を探し始めます。"},
+    3:{title:"軽さや気まぐれで誤解される",
+      desc:"明るくて魅力的なあなたは恋のチャンスにも恵まれます。とはいえ<span class='ng'>「ノリが軽い」「すぐ飽きる」</span>と見られると、本気の相手から外されることも・・・せっかくの魅力が「遊びの人」と誤解されやすいのです。",
+      pitfall:"軽やかさは魅力ですが、本気度が伝わらないと真剣な縁を逃します。"},
+    4:{title:"堅実すぎて恋が進まない",
+      desc:"安定感のあるあなたは、信頼されやすい存在です。ただし、真面目さが出すぎると<span class='ng'>「慎重すぎて一歩が踏み出せない」</span>状態に。相手に「脈がないのかな？」と思われ、恋のチャンスを逃しやすくなります。",
+      pitfall:"慎重さは美点ですが、伝わらない好意は「無関心」と誤解されます。"},
+    5:{title:"自由を求めすぎて落ち着かない",
+      desc:"冒険心旺盛で刺激を愛するあなた。恋でもワクワクを求めます。でも、<span class='ng'>自由さが強すぎる</span>と「落ち着きがない」「浮気っぽい」と見られがち。真剣な相手を遠ざけてしまうサインになりやすいのです。",
+      pitfall:"刺激を求める心は魅力ですが、安心感がないと本気の恋は育ちません。"},
+    6:{title:"尽くしすぎて重たくなる",
+      desc:"愛情深く、家庭的な魅力を持つあなた。ただし<span class='ng'>「相手のために」</span>が強すぎると、必要以上に尽くしてしまう傾向が。結果的に「重たい」と思われ、距離を置かれることがあります。",
+      pitfall:"尽くす愛も、相手の許容を超えると負担に変わってしまいます。"},
+    7:{title:"心を開かず壁を作る",
+      desc:"知的で一人の時間を大切にするあなた。でも、その姿勢が<span class='ng'>「冷たい」「近寄りがたい」</span>と誤解されることも。本当は深い愛を持っているのに、壁を作るクセで恋を遠ざけがちです。",
+      pitfall:"深い愛情ほど、開示しなければ相手に届くことはありません。"},
+    8:{title:"支配的になりすぎる",
+      desc:"力強さとカリスマ性を持つあなたは、恋でも影響力が大きい人。ただし<span class='ng'>「こうすべき！」</span>と強く出ると、相手を支配するように映ります。対等な関係を築けず、恋が長続きしない原因に。",
+      pitfall:"カリスマ性は魅力ですが、対等さを失うと恋は続きません。"},
+    9:{title:"理想が高すぎる",
+      desc:"博愛精神があり、心の広いあなた。でも、恋愛においては<span class='ng'>「完璧な相手」を求めすぎる</span>傾向が。結果として、目の前のご縁を見落としやすくなります。",
+      pitfall:"高い理想は指針になりますが、目の前の縁を見えなくすることも。"},
+    11:{title:"感情の起伏で相手を振り回す",
+      desc:"直感力が鋭く、感受性が強いあなた。<span class='ng'>感情が大きく揺れる</span>と、相手がどう対応していいか分からなくなることも。「一緒にいると疲れる」と思われてしまう危険サインです。",
+      pitfall:"豊かな感受性も、波が大きすぎると相手を疲れさせてしまいます。"},
+    22:{title:"理想の未来像を押しつける",
+      desc:"大きなビジョンを描けるあなた。恋でも「こうあるべき！」という夢を語ります。でも、<span class='ng'>現実感のない未来を相手に求めすぎる</span>と、重荷になりやすい。相手が離れていく原因になってしまいます。",
+      pitfall:"未来を語る力は魅力ですが、共有されない夢は重荷になります。"},
+    33:{title:"愛を与えすぎて自分を失う",
+      desc:"無償の愛を注げるあなたは、相手を包み込むように尽くせます。ただ<span class='ng'>「与えること」が行きすぎる</span>と、自分が疲弊してしまう。結果的に関係がアンバランスになり、恋が続かなくなるのです。",
+      pitfall:"与え続ける愛も、自分を失えば関係そのものが立ち行かなくなります。"}
+  }
+};
+
+/* ---------------- date selects ---------------- */
+const yearSel = document.getElementById('year');
+const monthSel = document.getElementById('month');
+const daySel = document.getElementById('day');
+
+const nowYear = new Date().getFullYear();
+let yOpts = '<option value="">年</option>';
+for(let y=nowYear; y>=1930; y--){ yOpts += `<option value="${y}">${y}年</option>`; }
+yearSel.innerHTML = yOpts;
+
+let mOpts = '<option value="">月</option>';
+for(let m=1; m<=12; m++){ mOpts += `<option value="${m}">${m}月</option>`; }
+monthSel.innerHTML = mOpts;
+
+function buildDays(){
+  const y = parseInt(yearSel.value) || 2000;
+  const m = parseInt(monthSel.value) || 1;
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const current = daySel.value;
+  let dOpts = '<option value="">日</option>';
+  for(let d=1; d<=daysInMonth; d++){ dOpts += `<option value="${d}">${d}日</option>`; }
+  daySel.innerHTML = dOpts;
+  if(current && parseInt(current) <= daysInMonth){ daySel.value = current; }
+}
+buildDays();
+yearSel.addEventListener('change', buildDays);
+monthSel.addEventListener('change', buildDays);
+
+/* ---------------- numerology ---------------- */
+function calcDestinyNumber(y,m,d){
+  const digits = `${y}${m}${d}`.split('').map(Number);
+  let sum = digits.reduce((a,b)=>a+b,0);
+  while(sum > 9){
+    if(sum===11 || sum===22 || sum===33) return sum;
+    sum = String(sum).split('').reduce((a,b)=>a+Number(b),0);
+  }
+  return sum;
+}
+
+/* ---------------- interaction ---------------- */
+const calcBtn = document.getElementById('calcBtn');
+const errorMsg = document.getElementById('errorMsg');
+const resultLine = document.getElementById('resultLine');
+const results = document.getElementById('results');
+const compassStage = document.getElementById('compassStage');
+const compassNumber = document.getElementById('compassNumber');
+const compassLabel = document.getElementById('compassLabel');
+
+const NAMES = {money:"金運", rel:"人間関係", love:"恋愛"};
+
+function fillProfile(num){
+  const p = PROFILE[num];
+  document.getElementById('profileTitle').textContent = `数秘 ${num}`;
+  document.getElementById('profileTraits').innerHTML = p.keywords.map(k=>`<span class="profile-trait">${k}</span>`).join('');
+  document.getElementById('profileDesc').textContent = p.desc;
+}
+
+function fillChapter(cat, num){
+  const d = DATA[cat][num];
+  const prefix = cat === 'money' ? 'money' : cat === 'rel' ? 'rel' : 'love';
+  document.getElementById(prefix+'Title').textContent = d.title;
+  document.getElementById(prefix+'Desc').innerHTML = d.desc;
+  document.getElementById(prefix+'Pitfall').textContent = d.pitfall;
+}
+
+document.getElementById('allCta').addEventListener('click', e=>{
+  e.preventDefault();
+  const num = compassNumber.textContent;
+  if(typeof sendPrompt === 'function'){
+    sendPrompt(`数秘${num}`);
+  }
+});
+
+calcBtn.addEventListener('click', ()=>{
+  const y = yearSel.value, m = monthSel.value, d = daySel.value;
+  if(!y || !m || !d){
+    errorMsg.style.display = 'block';
+    return;
+  }
+  errorMsg.style.display = 'none';
+
+  const num = calcDestinyNumber(y,m,d);
+
+  // reveal the compass emblem
+  compassStage.classList.add('revealed');
+  compassNumber.textContent = num;
+  compassLabel.textContent = '運命数';
+
+  resultLine.innerHTML = `あなたの運命数は <b>${num}</b> です`;
+
+  fillProfile(num);
+  document.getElementById('closingNum1').textContent = num;
+  document.getElementById('finalCtaNum').textContent = num;
+  fillChapter('money', num);
+  fillChapter('rel', num);
+  fillChapter('love', num);
+
+  setTimeout(()=>{
+    results.classList.add('show');
+    results.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 350);
+});
+</script>
+</body>
+</html>
